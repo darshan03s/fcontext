@@ -1,0 +1,25 @@
+{
+    "name": "fcontext",
+    "version": "1.0.0",
+    "description": "",
+    "main": "main.js",
+    "type": "module",
+    "bin": {
+        "fcontext": "./main.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "packageManager": "pnpm@10.12.4",
+    "devDependencies": {
+        "@eslint/js": "^9.35.0",
+        "eslint": "^9.35.0",
+        "globals": "^16.4.0"
+    },
+    "dependencies": {
+        "clipboardy": "^4.0.0",
+        "ignore": "^7.0.5",
+        "tiktoken": "^1.0.22",
+        "yargs": "^18.0.0"
+    }
+}
