@@ -109,9 +109,12 @@ export async function getAllFilesRecursive(folderPath, ig) {
             const stat = await fs.stat(fullPath)
 
             if (stat.isDirectory()) {
+                const relativePath = path.relative(folderPath, fullPath).replace(/\\/g, '/')
+                if (ig.ignores(relativePath)) continue
                 await walkDirectory(fullPath)
             } else if (stat.isFile()) {
-                if (ig.ignores(fullPath)) continue
+                const relativePath = path.relative(folderPath, fullPath).replace(/\\/g, '/')
+                if (ig.ignores(relativePath)) continue
                 files.push(fullPath)
             }
         }
