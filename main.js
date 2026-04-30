@@ -133,13 +133,16 @@ async function main() {
         }
         process.exit(0)
     } else {
-        const gitignoreContentsArr = await getIgnoreFileContents(path.join(folderPath, ".gitignore"))
-        const cliIgnored = argv.ignore || []
-        const ignoredUnion = [...new Set([...gitignoreContentsArr, ...ALWAYS_IGNORED, ...cliIgnored])]
-        const files = await getAllFilesRecursive(folderPath, getIg(ignoredUnion))
+        const contextDirPath = CONTEXT_DIR_NAME
+        const readIgnorePath = path.join(contextDirPath, READIGNORE_FILE_NAME)
+        const readignoreContentsArr = await getIgnoreFileContents(readIgnorePath)
+        const ig = getIg(readignoreContentsArr)
+        const folderPath = "."
+
+        const files = await getAllFilesRecursive(folderPath, ig)
         const { outputContent, filesReadCount } = await getContextContent(files)
-        console.log(outputContent)
         console.log(`Found ${outputContent.length} characters from ${filesReadCount} files`)
+        console.log(outputContent)
         if (argv.copy) {
             await copyToClipboard(outputContent)
         }
