@@ -141,8 +141,8 @@ async function main() {
 
         const files = await getAllFilesRecursive(folderPath, ig)
         const { outputContent, filesReadCount } = await getContextContent(files)
-        console.log(`Found ${outputContent.length} characters from ${filesReadCount} files`)
         console.log(outputContent)
+        console.log(`Found ${outputContent.length} characters from ${filesReadCount} files`)
         if (argv.copy) {
             await copyToClipboard(outputContent)
         }
