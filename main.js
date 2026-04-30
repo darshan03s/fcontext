@@ -2,7 +2,6 @@
 import { getAllFilesRecursive, getIgnoreFileContents, createFolders, writeFileContents, folderOrFileExists, getContextContent, getIg, input, copyToClipboard, getArgv } from "./utils.js"
 import path from "path"
 import { COMMONLY_IGNORED, EXTRA_IGNORED } from "./ignoredPatterns.js"
-import { encoding_for_model } from "tiktoken"
 
 const argv = getArgv(process.argv)
 
@@ -10,13 +9,6 @@ const ALWAYS_IGNORED = [...EXTRA_IGNORED, ...COMMONLY_IGNORED]
 const CONTEXT_DIR_NAME = ".context"
 const READIGNORE_FILE_NAME = ".readignore"
 const OUT_FILE_NAME = "out"
-
-const encoder = encoding_for_model("gpt-5");
-
-function printTokensCount(text) {
-    const tokenCount = encoder.encode(text).length
-    console.log(`Tokens count[tiktoken(gpt-5)] : ${tokenCount}`)
-}
 
 async function main() {
     //
@@ -62,7 +54,6 @@ async function main() {
             console.log(`Writing ${filesReadCount} files, ${outputContent.length} characters to ${outFilePath}`)
             await writeFileContents(outFilePath, outputContent)
             console.log(`Updated ${path.join(contextDirPath, OUT_FILE_NAME)}`)
-            printTokensCount(outputContent)
             if (argv.copy) {
                 await copyToClipboard(outputContent)
             }
@@ -101,7 +92,6 @@ async function main() {
             await createFolders(outFilePath)
             console.log(`Writing ${filesReadCount} files, ${outputContent.length} characters to ${outFilePath}`)
             await writeFileContents(outFilePath, outputContent)
-            printTokensCount(outputContent)
             if (argv.copy) {
                 await copyToClipboard(outputContent)
             }
@@ -137,7 +127,6 @@ async function main() {
         const { outputContent, filesReadCount } = await getContextContent(files)
         await createFolders(outFilePath)
         console.log(`Writing ${filesReadCount} files, ${outputContent.length} characters to ${outFilePath}`)
-        printTokensCount(outputContent)
         await writeFileContents(outFilePath, outputContent)
         if (argv.copy) {
             await copyToClipboard(outputContent)
@@ -151,7 +140,6 @@ async function main() {
         const { outputContent, filesReadCount } = await getContextContent(files)
         console.log(outputContent)
         console.log(`Found ${outputContent.length} characters from ${filesReadCount} files`)
-        printTokensCount(outputContent)
         if (argv.copy) {
             await copyToClipboard(outputContent)
         }
